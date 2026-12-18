@@ -1,0 +1,49 @@
+# One-click hosting on Render (https://render.com).
+# Push this folder to a GitHub repo, then in Render choose New > Blueprint and pick the repo.
+# Render asks you for the values marked "sync: false".
+services:
+  - type: web
+    name: nova-ai
+    runtime: docker          # built from the Dockerfile (Node + Blender for Nova 1.0)
+    dockerfilePath: ./Dockerfile
+    plan: standard           # 2 GB of memory for Blender. Starter (512 MB) may run out on big models.
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/nova.db
+      - key: APP_SECRET
+        generateValue: true
+      - key: APP_URL
+        sync: false          # your site's address, e.g. https://nova-ai.onrender.com
+      - key: OWNER_EMAIL      # the owner's login: every AI, unlimited messages
+        sync: false
+      - key: OWNER_PASSWORD   # the owner's password (only ever stored here, not in the code)
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: PRO_PRICE_CENTS
+        value: "4000"
+      - key: MAX_PRICE_CENTS
+        value: "10000"
+      - key: FREE_DAILY_LIMIT
+        value: "20"
+      - key: PRO_DAILY_LIMIT
+        value: "300"
+      - key: MAX_DAILY_LIMIT
+        value: "500"
+      - key: NOVA_MODEL       # the Claude model Nova 1.0 runs on
+        value: claude-opus-5-5
+      - key: NOVA_USAGE_COST  # a Nova message counts as this many messages
+        value: "3"
+      - key: ANY_MODEL_DAILY  # free messages to any AI per account, each back 24 hours after use
+        value: "5"

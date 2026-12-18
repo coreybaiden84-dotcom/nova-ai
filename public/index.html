@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova AI</title>
+  <meta name="description" content="Chat with Claude and GPT in one place, switch models anytime, and turn ideas into 3D models for Blender." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 12l8-8M16 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/></symbol>
+    <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#06222e"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z" fill="#ff2e7e"/><circle cx="16" cy="16" r="2.4" fill="#dff1f7"/></symbol>
+  </svg>
+
+  <!-- =============================== LANDING =============================== -->
+  <div id="landing" class="landing hidden">
+    <header class="nav band">
+      <a class="brand" href="#top"><svg><use href="#logo"/></svg>Nova AI</a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn ghost" data-auth="login">Log in</button>
+        <button class="btn pink" data-auth="signup">Get started</button>
+      </div>
+    </header>
+
+    <section class="hero band" id="top">
+      <div class="hero-copy">
+        <h1>Claude and GPT in one chat. Plus Nova&nbsp;1.0, our 3D modeling AI.</h1>
+        <p class="lead">Pick the best model for every question and switch any time. Or describe a 3D object: Nova&nbsp;1.0 builds it, tests it in Blender, fixes its own mistakes and shows you the result in 3D.</p>
+        <div class="row">
+          <button class="btn pink big" data-auth="signup">Start free</button>
+          <a class="btn ghost big" href="#pricing">See plans</a>
+        </div>
+        <p class="fine">The free plan includes Claude Sonnet 5.5. No card needed.</p>
+      </div>
+
+      <div class="hero-art" aria-label="Illustration of Nova AI writing a Blender script for a small house">
+        <div class="mock">
+          <div class="mock-bar"><span></span><span></span><span></span><b>Claude Opus 5.5</b></div>
+          <div class="mock-body">
+            <div class="mock-user">Make a low-poly cabin with a pink roof and a pine tree</div>
+            <div class="mock-ai">
+              <p>Here's a Blender script that builds it. Paste it into the Scripting tab and press Run.</p>
+              <pre><code><i>import</i> bpy, bmesh
+bpy.ops.object.select_all(action=<s>'SELECT'</s>)
+bpy.ops.object.delete()
+<em># walls</em>
+bpy.ops.mesh.primitive_cube_add(size=<s>2</s>)
+walls = bpy.context.object
+walls.name = <s>"Cabin"</s>
+…</code></pre>
+              <span class="mock-dl"><svg><use href="#i-down"/></svg>Download Blender script</span>
+            </div>
+          </div>
+        </div>
+        <div class="viewport">
+          <div class="vp-bar">Blender viewport</div>
+          <svg viewBox="0 0 320 220" class="house">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f47"/><stop offset="1" stop-color="#25292f"/></linearGradient>
+            </defs>
+            <rect width="320" height="220" fill="url(#sky)"/>
+            <g stroke="#3f454e" stroke-width="1">
+              <path d="M0 170 L320 120 M0 200 L320 150 M40 220 L320 175 M0 140 L250 101"/>
+              <path d="M30 220 L150 95 M110 220 L210 104 M200 220 L270 112 M280 220 L320 140"/>
+            </g>
+            <ellipse cx="150" cy="178" rx="110" ry="20" fill="#1b1e23" opacity=".55"/>
+            <!-- walls -->
+            <path d="M80 120 L150 140 L150 185 L80 165 Z" fill="#c9e6ef"/>
+            <path d="M150 140 L225 118 L225 163 L150 185 Z" fill="#8fbccb"/>
+            <path d="M104 150 L122 155 L122 178 L104 173 Z" fill="#06222e"/>
+            <path d="M172 150 L196 143 L196 158 L172 165 Z" fill="#dff1f7" stroke="#06222e" stroke-width="2"/>
+            <!-- roof -->
+            <path d="M70 122 L115 72 L190 92 L150 142 Z" fill="#ff2e7e"/>
+            <path d="M150 142 L190 92 L235 118 L228 121 Z" fill="#c61d5d"/>
+            <path d="M115 72 L190 92" stroke="#ff8db6" stroke-width="3"/>
+            <!-- tree -->
+            <rect x="252" y="150" width="8" height="22" fill="#6b4a32"/>
+            <path d="M232 156 L256 100 L280 156 Z" fill="#2f8a5b"/>
+            <path d="M256 100 L280 156 L262 156 Z" fill="#1f6b44"/>
+            <path d="M238 130 L256 82 L274 130 Z" fill="#37a36b"/>
+            <!-- selection outline -->
+            <path d="M70 122 L115 72 L235 118 L225 163 L150 185 L80 165 Z" fill="none" stroke="#ffa24a" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="band features" id="features">
+      <h2>Everything in one place</h2>
+      <div class="feat-grid">
+        <article>
+          <svg class="fi"><use href="#i-chat"/></svg>
+          <h3>Every top model</h3>
+          <p>Claude Fable, Opus, Sonnet and Haiku plus GPT models in one menu. Switch models in the middle of a chat and compare answers.</p>
+        </article>
+        <article>
+          <svg class="fi"><use href="#i-cube"/></svg>
+          <h3>Nova 1.0: text to 3D</h3>
+          <p>Describe a house, a chair or a whole scene. Nova 1.0 writes the Blender script, runs it in real Blender, fixes any errors, checks the renders from every side, then gives you the script, a preview and a 3D file.</p>
+        </article>
+        <article>
+          <svg class="fi"><use href="#i-key"/></svg>
+          <h3>Bring your own API key</h3>
+          <p>Already have an Anthropic or OpenAI API key? Connect it to use every model with no daily limit, billed by the provider.</p>
+        </article>
+      </div>
+      <div class="steps">
+        <div><b>1</b><span>Describe what you want</span></div>
+        <div><b>2</b><span>Nova 1.0 builds it and tests it in Blender</span></div>
+        <div><b>3</b><span>Turn it in 3D, then download the script or .glb</span></div>
+      </div>
+    </section>
+
+    <section class="band pricing" id="pricing">
+      <h2>Simple pricing</h2>
+      <div class="plans" id="planCards"></div>
+      <div class="limits" id="planLimits" aria-label="Messages per day by plan"></div>
+      <p class="fine center">Payments are handled securely by Stripe.</p>
+    </section>
+
+    <section class="band faq" id="faq">
+      <h2>Questions</h2>
+      <details><summary>Do Pro or Max give me Claude Pro or ChatGPT Plus?</summary>
+        <p>No. Pro and Max unlock more Claude and GPT models here on Nova AI. They're separate subscriptions and aren't connected to claude.ai or chatgpt.com.</p></details>
+      <details><summary>Can I try the best AIs without paying?</summary>
+        <p>Yes. Every account gets <span data-any-count>5</span> messages to any AI on the site, even Max models like Claude Fable 5.2 and Nova 1.0. Each one comes back 24 hours after you use it.</p></details>
+      <details><summary>Can I switch between Pro and Max?</summary>
+        <p>Yes. Open Settings and choose Change plan. Your old plan ends right away, and the days you already paid for are credited toward your next payments.</p></details>
+      <details><summary>Can I connect my Claude or ChatGPT account?</summary>
+        <p>You can connect an API key from console.anthropic.com or platform.openai.com in Settings. A claude.ai or chatgpt.com subscription can't be connected.</p></details>
+      <details><summary>What is Nova 1.0?</summary>
+        <p>Nova 1.0 is our 3D modeling system. It runs on Anthropic's Claude Opus 5.5, with our own modeling instructions and tools around it: every model is built in a real copy of Blender on our server, errors are fixed automatically, and Nova checks renders from four sides before you see the result. It's on the Pro and Max plans, and each Nova message counts as <span data-nova-cost>3</span> messages because it does several steps.</p></details>
+      <details><summary>Do I need Blender?</summary>
+        <p>No. Nova shows you a rendered preview and a 3D view right here, and you can download the model as a .glb file. To edit it, get Blender free from blender.org and run Nova's script (Scripting tab, New, paste, Run Script).</p></details>
+      <details><summary>How do I cancel?</summary>
+        <p>Open Settings and choose Manage subscription. You keep Pro until the end of the month you paid for.</p></details>
+    </section>
+
+    <footer class="band foot">
+      <a class="brand" href="#top"><svg><use href="#logo"/></svg>Nova AI</a>
+      <p>Nova AI is independent and isn't affiliated with Anthropic or OpenAI. Claude is a trademark of Anthropic. GPT is a trademark of OpenAI. Blender is a trademark of the Blender Foundation.</p>
+    </footer>
+  </div>
+
+  <!-- =============================== APP =============================== -->
+  <div id="app" class="app hidden">
+    <div id="scrim" class="scrim"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="side-top">
+        <a class="brand" href="#"><svg><use href="#logo"/></svg>Nova AI</a>
+        <button class="icon only-mobile" id="closeSide" aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <button id="newChat" class="btn ink wide"><svg><use href="#i-plus"/></svg>New chat</button>
+      <nav id="convoList" class="convo-list" aria-label="Chats"></nav>
+      <div class="plan-box">
+        <div class="plan-head"><b id="planLabel"></b><span id="usageLabel"></span></div>
+        <div class="meter"><i id="usageBar"></i></div>
+        <p id="anyLabel" class="any-line"></p>
+        <button id="upgradeBtn" class="btn pink wide"><svg><use href="#i-spark"/></svg>Upgrade to Pro</button>
+        <div class="row tight">
+          <button id="settingsBtn" class="btn ghost grow"><svg><use href="#i-gear"/></svg>Settings</button>
+          <button id="logoutBtn" class="btn ghost" aria-label="Log out"><svg><use href="#i-out"/></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon only-mobile" id="openSide" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+        <div class="model-pick">
+          <button id="modelBtn" class="model-btn" aria-haspopup="listbox" aria-expanded="false">
+            <span id="modelName"></span><svg><use href="#i-chev"/></svg>
+          </button>
+          <div id="modelMenu" class="model-menu hidden" role="listbox"></div>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Mode">
+          <button data-mode="chat" class="active"><svg><use href="#i-chat"/></svg><span>Chat</span></button>
+          <button data-mode="blender"><svg><use href="#i-cube"/></svg><span>3D Blender</span></button>
+        </div>
+      </header>
+
+      <section id="messages" class="messages">
+        <div class="empty" id="emptyState">
+          <svg class="empty-logo"><use href="#logo"/></svg>
+          <h2 id="emptyTitle">What can I help with?</h2>
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+      </section>
+
+      <form id="composer" class="composer">
+        <div class="composer-box">
+          <textarea id="input" rows="1" placeholder="Message Nova" aria-label="Message"></textarea>
+          <button type="submit" id="sendBtn" class="send" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+        </div>
+        <p class="fine center">AI can make mistakes. Check important information.</p>
+      </form>
+    </main>
+  </div>
+
+  <!-- =============================== DIALOGS =============================== -->
+  <dialog id="authDlg" class="dlg narrow">
+    <form id="authForm" class="dlg-body">
+      <button type="button" class="icon close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      <svg class="dlg-logo"><use href="#logo"/></svg>
+      <h2 id="authTitle">Welcome back</h2>
+      <label>Email<input id="authEmail" type="email" required autocomplete="email" /></label>
+      <label>Password<input id="authPassword" type="password" required minlength="8" autocomplete="current-password" /></label>
+      <p class="error" id="authError"></p>
+      <button type="submit" id="authSubmit" class="btn pink big wide">Log in</button>
+      <p class="fine center"><a href="#" id="authToggle">New here? Create an account</a></p>
+    </form>
+  </dialog>
+
+  <dialog id="pricingDlg" class="dlg wide">
+    <div class="dlg-body">
+      <button type="button" class="icon close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      <h2>Choose your plan</h2>
+      <div class="plans compact" id="planChoices"></div>
+      <p class="fine center">You'll pay on Stripe's checkout page. Plans work on Nova AI only. They don't include Claude Pro or ChatGPT Plus.</p>
+    </div>
+  </dialog>
+
+  <dialog id="settings" class="dlg">
+    <div class="dlg-body">
+      <button type="button" class="icon close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      <h2>Settings</h2>
+      <section class="set">
+        <h3>Plan</h3>
+        <p id="settingsPlan" class="muted"></p>
+        <div class="row">
+          <button type="button" id="changePlan" class="btn ink">Change plan</button>
+          <button type="button" id="manageBilling" class="btn ghost">Manage billing</button>
+        </div>
+      </section>
+      <section class="set">
+        <h3>Your own API keys</h3>
+        <p class="muted">Optional. Paste a key from console.anthropic.com (Claude) or platform.openai.com (GPT). That provider's models then use your key, with every model unlocked and no daily limit. The provider bills you directly. Keys are stored encrypted.</p>
+        <label>Anthropic key <span id="anthStatus" class="badge"></span>
+          <input id="anthKey" type="password" placeholder="sk-ant-..." autocomplete="off" /></label>
+        <label>OpenAI key <span id="oaiStatus" class="badge"></span>
+          <input id="oaiKey" type="password" placeholder="sk-..." autocomplete="off" /></label>
+        <div class="row">
+          <button type="button" id="saveKeys" class="btn ink">Save keys</button>
+          <button type="button" id="clearKeys" class="btn ghost">Disconnect both</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="viewerDlg" class="dlg wide viewer">
+    <div class="dlg-body">
+      <button type="button" class="icon close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      <h2>Your model in 3D</h2>
+      <div id="viewerBox" class="viewer-box"></div>
+      <p class="fine">Drag to turn it, pinch or scroll to zoom. The .glb file opens in Blender (File, Import, glTF) and most 3D apps.</p>
+    </div>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
